@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>New Year 2027 Classroom Practice & Name Spinner 🎆🍷🍇🥩</title>
+
+  <!-- Friendly Rounded Fonts for Elementary EFL Learners -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', '"Comic Sans MS"', 'sans-serif'],
+            body: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#1E1B4B',
+            midnightSoft: '#2E296B',
+            cream: '#FFFDF7',
+            creamCard: '#FEF9EE',
+            goldPastel: '#FDE68A',
+            goldDark: '#D97706',
+            mintDark: '#059669',
+            wineRed: '#9F1239',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smartboard & iPad Touch Optimization: zero zoom glitches & smooth taps */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #17143B 0%, #26215C 33%, #FDF6E7 33.5%, #FFFDF7 100%);
+    }
+
+    /* Tactile 3D Classroom Push Buttons */
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      box-shadow: 0 5px 0 rgba(30, 27, 75, 0.22);
+      user-select: none;
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(30, 27, 75, 0.24);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(30, 27, 75, 0.22);
+    }
+    .btn-3d:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    /* Twinkling String Fairy Lights */
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 1; transform: scale(1); filter: brightness(1.15); }
+      50% { opacity: 0.55; transform: scale(0.92); filter: brightness(0.85); }
+    }
+    .fairy-bulb-1 { animation: bulbGlow 1.6s infinite ease-in-out; }
+    .fairy-bulb-2 { animation: bulbGlow 1.6s 0.5s infinite ease-in-out; }
+    .fairy-bulb-3 { animation: bulbGlow 1.6s 1.0s infinite ease-in-out; }
+
+    /* Gentle Float for New Year Dinner & Celebration Illustrations */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+    .animate-float-delay {
+      animation: gentleFloat 3.4s 1.2s ease-in-out infinite;
+    }
+
+    /* Pop-In Reveal Animation */
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      75% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Gentle Shake for Try-Again Feedback */
+    @keyframes softShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: softShake 0.4s ease-in-out;
+    }
+
+    /* Spinner Glow Pulse */
+    @keyframes winnerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); }
+      50% { box-shadow: 0 0 0 16px rgba(251, 191, 36, 0); }
+    }
+    .winner-glow {
+      animation: winnerPulse 1.4s infinite;
+    }
+
+    /* Microphone Pulse */
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      70% { box-shadow: 0 0 0 18px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .mic-listening {
+      animation: micPulse 1.3s infinite;
+    }
+  </style>
+</head>
+<body class="text-midnight flex flex-col justify-between relative">
+
+  <!-- ===================================================================== -->
+  <!-- NIGHT-SKY FIREWORKS & CELEBRATION CONFETTI CANVAS                     -->
+  <!-- ===================================================================== -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- TWINKLING STRING FAIRY LIGHTS GARLAND (TOP DECORATION)                -->
+  <!-- ===================================================================== -->
+  <div class="relative z-10 w-full overflow-hidden pointer-events-none select-none h-9">
+    <svg viewBox="0 0 1200 44" preserveAspectRatio="none" class="w-full h-9">
+      <path d="M0,6 Q150,28 300,8 T600,8 T900,8 T1200,8" fill="none" stroke="#94A3B8" stroke-width="2.5" />
+      <g class="fairy-bulb-1">
+        <circle cx="75" cy="17" r="7" fill="#FDE047" />
+        <circle cx="375" cy="17" r="7" fill="#FB7185" />
+        <circle cx="675" cy="17" r="7" fill="#34D399" />
+        <circle cx="975" cy="17" r="7" fill="#38BDF8" />
+      </g>
+      <g class="fairy-bulb-2">
+        <circle cx="150" cy="20" r="7.5" fill="#FB7185" />
+        <circle cx="450" cy="20" r="7.5" fill="#38BDF8" />
+        <circle cx="750" cy="20" r="7.5" fill="#FDE047" />
+        <circle cx="1050" cy="20" r="7.5" fill="#C084FC" />
+      </g>
+      <g class="fairy-bulb-3">
+        <circle cx="225" cy="16" r="7" fill="#34D399" />
+        <circle cx="525" cy="16" r="7" fill="#FDE047" />
+        <circle cx="825" cy="16" r="7" fill="#C084FC" />
+        <circle cx="1125" cy="16" r="7" fill="#FB7185" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP CLASSROOM HEADER, AUDIO CONTROLS & GRADE SELECTOR                 -->
+  <!-- ===================================================================== -->
+  <header class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-1 pb-2 space-y-2.5">
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl px-4 py-2.5 shadow-lg border-2 border-goldPastel flex flex-wrap items-center justify-between gap-2">
+      <!-- Title & Festive Feast Mini-Icons -->
+      <div class="flex items-center gap-2.5">
+        <div class="bg-gradient-to-br from-amber-300 via-yellow-400 to-rose-400 text-midnight font-display font-bold text-xl sm:text-2xl px-3 py-1.5 rounded-2xl shadow-sm border-2 border-white flex items-center gap-1">
+          <span>2027</span>
+          <span>🎆</span>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-lg sm:text-2xl text-midnight leading-tight">
+            Happy New Year 2027!
+          </h1>
+          <p class="text-xs sm:text-sm font-bold text-indigo-700">
+            🍷🍇🥩 Memorize Our 3 Sentences • Right Answer = Spin a Student Name!
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Controls: Spin Name Now, SFX, Voice Speed, Edit Roster -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="openRandomizerModal(false)"
+          class="btn-3d bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-midnight border-2 border-amber-500 px-3.5 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center gap-1.5">
+          <span>🎡</span><span>Spin Name</span>
+        </button>
+
+        <button id="btn-sfx-toggle" onclick="toggleSfx()"
+          class="btn-3d bg-amber-100 hover:bg-amber-200 text-midnight border-2 border-amber-300 px-3 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center gap-1"
+          title="Toggle Sound Effects">
+          <span>🔊</span><span>SFX</span>
+        </button>
+
+        <button id="btn-tts-toggle" onclick="cycleVoiceMode()"
+          class="btn-3d bg-sky-100 hover:bg-sky-200 text-midnight border-2 border-sky-300 px-3 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center gap-1"
+          title="Switch Voice Speed (Normal / Slow / Off)">
+          <span>🗣️</span><span>Normal</span>
+        </button>
+
+        <button onclick="openRosterModal()"
+          class="btn-3d bg-indigo-100 hover:bg-indigo-200 text-midnight border-2 border-indigo-300 px-3 py-2 rounded-2xl font-display font-bold text-xs sm:text-sm flex items-center gap-1"
+          title="Edit Student Roster">
+          <span>⚙️</span><span>Roster</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- GRADE SELECTOR BAR + PICKED STARS TRAY -->
+    <div class="bg-midnightSoft/95 backdrop-blur-md rounded-2xl px-3.5 py-2.5 border-2 border-goldPastel/80 shadow-md flex flex-col lg:flex-row items-center justify-between gap-2.5">
+      <!-- Grade Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mr-1">🎓 Class:</span>
+        <div id="grade-pills-container" class="flex flex-wrap items-center justify-center gap-1.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Remaining Counter & Recent Star Winners -->
+      <div id="roster-status-bar" class="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- TODAY'S 3 SPOTLIGHT STUDENTS STRIP (1st–6th, DUPLICATE-AWARE) -->
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl px-3.5 py-2 border-2 border-amber-300 shadow-sm flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-display font-bold text-xs sm:text-sm text-indigo-900 flex items-center gap-1">
+          <span>🌟</span><span>Today's 3 Spotlight Students (1–6):</span>
+        </span>
+        <div id="spotlight-three-container" class="flex flex-wrap items-center gap-1.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+      <button onclick="rerollSpotlightThree()"
+        class="btn-3d bg-amber-100 hover:bg-amber-200 text-midnight border-2 border-amber-400 px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center gap-1">
+        <span>🎲</span><span>Pick 3 (1–6)</span>
+      </button>
+    </div>
+
+    <!-- 3 PRACTICE ROUND TABS -->
+    <nav class="grid grid-cols-3 gap-2 sm:gap-3">
+      <button id="tab-gaps" onclick="switchMode('gaps')"
+        class="btn-3d py-3 px-2 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 border-2 transition-all">
+        <span>🧩</span>
+        <span>1. Fill in the Gaps</span>
+      </button>
+
+      <button id="tab-spell" onclick="switchMode('spell')"
+        class="btn-3d py-3 px-2 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 border-2 transition-all">
+        <span>🔤</span>
+        <span>2. Spell & Build</span>
+      </button>
+
+      <button id="tab-speak" onclick="switchMode('speak')"
+        class="btn-3d py-3 px-2 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 border-2 transition-all">
+        <span>🎤</span>
+        <span>3. Speak & Answer</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN INTERACTIVE GAME STAGE + FESTIVE NEW YEAR DINNER VIGNETTES       -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2 flex flex-col justify-center">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-center">
+
+      <!-- LEFT FESTIVE NEW YEAR FEAST DECORATION (Wine & Grapes) on XL Screens -->
+      <aside class="hidden xl:flex xl:col-span-2 flex-col items-center gap-4 select-none">
+        <div class="bg-white/90 rounded-3xl p-3 border-2 border-rose-200 shadow-md text-center w-full animate-float">
+          <div id="side-wine-svg"></div>
+          <div class="font-display font-bold text-sm text-wineRed mt-1">🍷 Cheers 2027!</div>
+        </div>
+        <div class="bg-white/90 rounded-3xl p-3 border-2 border-purple-200 shadow-md text-center w-full animate-float-delay">
+          <div id="side-grapes-svg"></div>
+          <div class="font-display font-bold text-sm text-purple-800 mt-1">🍇 12 Lucky Grapes</div>
+        </div>
+      </aside>
+
+      <!-- CENTER PRACTICE BOARD -->
+      <div id="game-card" class="xl:col-span-8 bg-creamCard rounded-[2rem] shadow-xl border-4 border-goldPastel p-4 sm:p-7 transition-all">
+
+        <!-- Stage Top Meta Bar (3-Sentence Quick Selector + Listen Button) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="stage-progress-pill" class="bg-indigo-100 text-indigo-900 font-display font-bold text-sm sm:text-base px-3.5 py-1.5 rounded-full border border-indigo-200">
+              Sentence 1 / 3
+            </span>
+            <!-- Direct Jump Pills for the 3 Core Sentences -->
+            <div id="sentence-jump-pills" class="flex items-center gap-1">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <button onclick="speakCurrentPrompt()"
+            class="btn-3d bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-2xl flex items-center gap-1.5 border-2 border-sky-300">
+            <span>🔊</span>
+            <span>Listen</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Round Content Area -->
+        <div id="stage-content" class="min-h-[300px] flex flex-col items-center justify-center text-center">
+          <!-- Rendered dynamically for Gaps, Spell, or Speak -->
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-banner" class="mt-4 min-h-[48px] flex items-center justify-center">
+          <!-- Dynamic status messages -->
+        </div>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="mt-4 pt-3 border-t-2 border-amber-200/70 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="resetCurrentItem()"
+            class="btn-3d bg-white hover:bg-amber-50 text-midnight border-2 border-slate-300 font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2">
+            <span>🔄</span>
+            <span>Clear / Retry</span>
+          </button>
+
+          <button id="btn-next-item" onclick="nextItem()"
+            class="btn-3d bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white border-2 border-indigo-300 font-display font-bold text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2">
+            <span>Next Sentence</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT FESTIVE NEW YEAR FEAST DECORATION (Steak & Lights/Fireworks) on XL Screens -->
+      <aside class="hidden xl:flex xl:col-span-2 flex-col items-center gap-4 select-none">
+        <div class="bg-white/90 rounded-3xl p-3 border-2 border-amber-300 shadow-md text-center w-full animate-float-delay">
+          <div id="side-steak-svg"></div>
+          <div class="font-display font-bold text-sm text-amber-900 mt-1">🥩 New Year Steak</div>
+        </div>
+        <div class="bg-white/90 rounded-3xl p-3 border-2 border-sky-200 shadow-md text-center w-full animate-float">
+          <div id="side-lights-svg"></div>
+          <div class="font-display font-bold text-sm text-indigo-900 mt-1">💡 Lights & Sparks</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- COMPACT NEW YEAR DINNER RIBBON (Visible on Mobile / Tablet / iPad) -->
+    <div class="xl:hidden mt-3 bg-white/90 backdrop-blur-sm rounded-2xl px-3 py-2 border-2 border-goldPastel shadow-sm flex items-center justify-around gap-2 text-xs sm:text-sm font-display font-bold text-midnight">
+      <span>🍷 Wine Toast</span>
+      <span>•</span>
+      <span>🥩 Steak Feast</span>
+      <span>•</span>
+      <span>🍇 12 Lucky Grapes</span>
+      <span>•</span>
+      <span>💡 Fairy Lights & 🎆 Fireworks</span>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER REFERENCE STRIP (ALL 3 SENTENCES AT A GLANCE)                  -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 text-center py-2.5 px-3">
+    <div class="max-w-4xl mx-auto bg-white/85 rounded-2xl px-4 py-1.5 border border-amber-200 shadow-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs sm:text-sm font-display font-bold text-midnight/85">
+      <span>1️⃣ Happy New Year!</span>
+      <span class="text-amber-400">★</span>
+      <span>2️⃣ It's 2027 now.</span>
+      <span class="text-amber-400">★</span>
+      <span>3️⃣ Cheers to 2027, may it be our best year yet!</span>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- STUDENT NAME RANDOMIZER SPINNER MODAL (EVERY CORRECT ANSWER!)         -->
+  <!-- ===================================================================== -->
+  <div id="randomizer-modal" class="fixed inset-0 z-50 hidden bg-midnight/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-cream rounded-[2rem] max-w-md w-full p-6 sm:p-7 text-center border-[5px] border-amber-400 shadow-2xl animate-pop space-y-4">
+      <div id="randomizer-header-badge" class="inline-block bg-emerald-100 text-emerald-900 border-2 border-emerald-400 font-display font-bold text-sm sm:text-base px-4 py-1 rounded-full">
+        🎉 Correct Answer! Pick a Lucky Student!
+      </div>
+
+      <div class="font-display font-bold text-lg text-indigo-800" id="randomizer-grade-title">
+        🎓 1st Grade Spinner
+      </div>
+
+      <!-- Slot / Wheel Name Display Box -->
+      <div id="spinner-display-box" class="bg-gradient-to-br from-indigo-950 via-midnight to-purple-950 rounded-3xl p-6 border-4 border-yellow-300 shadow-inner relative overflow-hidden">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-1">
+          ✨ Lucky Student ✨
+        </div>
+        <div id="spinner-name-text" class="font-display font-bold text-4xl sm:text-5xl text-white tracking-wide py-2 min-h-[64px] flex items-center justify-center">
+          Ready!
+        </div>
+        <div id="spinner-sub-text" class="text-xs font-bold text-sky-200 mt-1">
+          Tap SPIN to pick a student!
+        </div>
+      </div>
+
+      <!-- Fair Turn Toggle & Remaining Count -->
+      <div class="bg-amber-50 rounded-2xl px-4 py-2.5 border border-amber-200 flex flex-col gap-2 text-left">
+        <div class="flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="checkbox-no-repeat" type="checkbox" checked onchange="toggleNoRepeat()"
+              class="w-5 h-5 accent-indigo-600 rounded" />
+            <span class="text-xs sm:text-sm font-bold text-midnight">Everyone gets a turn (no repeats)</span>
+          </label>
+          <button onclick="resetCurrentGradePool()"
+            class="text-xs font-display font-bold bg-white hover:bg-amber-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-xl shrink-0">
+            🔄 Reset
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 border-t border-amber-200/80 pt-2">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="checkbox-always-show-grade" type="checkbox" onchange="toggleAlwaysShowGrade()"
+              class="w-5 h-5 accent-indigo-600 rounded" />
+            <span class="text-xs sm:text-sm font-bold text-midnight">Always show grade (off = auto on duplicates)</span>
+          </label>
+          <button onclick="pickThreeFromAllGrades(true)"
+            class="text-xs font-display font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl shrink-0">
+            🎲 Pick 3 (1–6)
+          </button>
+        </div>
+      </div>
+
+      <!-- Spin & Done Action Buttons -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button id="btn-spin-wheel" onclick="spinStudentWheel()"
+          class="btn-3d bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-midnight border-2 border-amber-500 font-display font-bold text-xl py-3.5 px-4 rounded-2xl flex items-center justify-center gap-1.5">
+          <span>🎡</span><span>SPIN!</span>
+        </button>
+
+        <button onclick="closeRandomizerModal()"
+          class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-300 font-display font-bold text-xl py-3.5 px-4 rounded-2xl flex items-center justify-center gap-1.5">
+          <span>✅</span><span>Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TEACHER ROSTER EDITOR MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="roster-modal" class="fixed inset-0 z-50 hidden bg-midnight/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-cream rounded-[2rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 border-4 border-goldPastel shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b-2 border-amber-200 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📋</span>
+          <h2 class="font-display font-bold text-2xl text-midnight">Class Roster Editor</h2>
+        </div>
+        <button onclick="closeRosterModal()"
+          class="btn-3d bg-rose-100 hover:bg-rose-200 text-rose-800 font-display font-bold px-4 py-2 rounded-xl border border-rose-300">
+          ✖ Close
+        </button>
+      </div>
+
+      <!-- Grade Tabs inside Roster Modal -->
+      <div id="roster-modal-grade-tabs" class="flex flex-wrap gap-1.5">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Active Grade Roster Chips -->
+      <div class="bg-amber-50/90 rounded-2xl p-4 border-2 border-amber-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="roster-modal-grade-heading" class="font-display font-bold text-lg text-midnight">1st Grade Students</h3>
+          <button onclick="resetAllRostersToDefault()"
+            class="text-xs font-display font-bold bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl">
+            ↺ Restore Original Lists
+          </button>
+        </div>
+
+        <div id="roster-chips-list" class="flex flex-wrap gap-2 max-h-52 overflow-y-auto p-1">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <input id="new-student-name-input" type="text" maxlength="22" placeholder="Add student name..."
+            onkeydown="if(event.key==='Enter') addStudentToRoster()"
+            class="flex-1 px-3.5 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm bg-white" />
+          <button onclick="addStudentToRoster()"
+            class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-4 py-2 rounded-xl text-sm">
+            + Add Student
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GAME LOGIC, FESTIVE ILLUSTRATIONS, ROSTERS & SYNTH AUDIO              -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. EXACT GRADE 1–6 STUDENT ROSTERS PROVIDED BY TEACHER
+     * =========================================================================
+     */
+    const DEFAULT_ROSTERS = {
+      "1st Grade": ["Ian", "Azzo", "Fiona", "Elena", "Freya", "Aria", "Jennie", "Hardy", "Yean"],
+      "2nd Grade": ["Irene", "Shown", "Philip", "Osamu", "Becca", "Cathy", "Adam", "Dolly", "Wilson", "Ryan"],
+      "3rd Grade": ["Mia", "Eric", "Alley", "Sky", "Ding", "Weiwei", "Luka", "Yuen", "Zhilling", "Duke", "Lena", "Jun", "Momo"],
+      "4th Grade": ["Elim", "Ebu", "Rita", "Tina", "Ivy", "Weiwei", "Mia", "Eino", "Eason", "Joanne", "Akari", "Cherry", "Oscar", "Ian"],
+      "5th Grade": ["Yoyo", "Willow", "Sean", "Tony", "Serene", "Matt", "Allen", "Alan", "Joey"],
+      "6th Grade": ["Harris", "Chiharu", "Nick", "Jimmy", "Roy", "Bernie", "Raymond", "Mario", "Boo", "Brennan", "Hannah", "Zona", "Aurora", "Sonic", "Samuel", "Sam", "Flora", "Molly", "King", "Emma"]
+    };
+
+    const GRADE_KEYS = ["1st Grade", "2nd Grade", "3rd Grade", "4th Grade", "5th Grade", "6th Grade"];
+
+    /**
+     * =========================================================================
+     * 2. FESTIVE NEW YEAR 2027 ILLUSTRATIONS (Wine, Steak, Grapes, Lights, Fireworks)
+     * =========================================================================
+     */
+    const SCENE_ILLUSTRATIONS = {
+      fireworks: {
+        label: "🎆 Happy New Year 2027!",
+        svg: `<svg viewBox="0 0 180 110" class="w-36 h-24 sm:w-44 sm:h-28 mx-auto animate-float">
+          <rect x="10" y="8" width="160" height="94" rx="20" fill="#1E1B4B" stroke="#FDE68A" stroke-width="3"/>
+          <g stroke="#FBBF24" stroke-width="3" stroke-linecap="round">
+            <line x1="55" y1="42" x2="55" y2="20"/><line x1="55" y1="42" x2="55" y2="64"/>
+            <line x1="55" y1="42" x2="33" y2="42"/><line x1="55" y1="42" x2="77" y2="42"/>
+            <line x1="55" y1="42" x2="40" y2="27"/><line x1="55" y1="42" x2="70" y2="57"/>
+            <line x1="55" y1="42" x2="70" y2="27"/><line x1="55" y1="42" x2="40" y2="57"/>
+          </g>
+          <g stroke="#FB7185" stroke-width="3" stroke-linecap="round">
+            <line x1="125" y1="36" x2="125" y2="18"/><line x1="125" y1="36" x2="125" y2="54"/>
+            <line x1="125" y1="36" x2="107" y2="36"/><line x1="125" y1="36" x2="143" y2="36"/>
+            <line x1="125" y1="36" x2="113" y2="24"/><line x1="125" y1="36" x2="137" y2="48"/>
+          </g>
+          <text x="90" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="22" fill="#FDE047">2027!</text>
+        </svg>`
+      },
+      feast: {
+        label: "🥩🍇 New Year Dinner Feast",
+        svg: `<svg viewBox="0 0 210 110" class="w-44 h-24 sm:w-52 sm:h-28 mx-auto animate-float">
+          <rect x="8" y="8" width="194" height="94" rx="20" fill="#FFF7ED" stroke="#FDBA74" stroke-width="3"/>
+          <!-- Steak Platter on Left -->
+          <ellipse cx="78" cy="66" rx="54" ry="24" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/>
+          <path d="M44,64 C42,49 62,45 86,49 C106,52 110,66 99,73 C86,80 48,78 44,64 Z" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+          <line x1="58" y1="52" x2="64" y2="69" stroke="#451A03" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="73" y1="51" x2="79" y2="70" stroke="#451A03" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="88" y1="53" x2="93" y2="69" stroke="#451A03" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="76" cy="60" r="4.5" fill="#FDE047"/>
+          <circle cx="108" cy="57" r="5" fill="#22C55E"/>
+          <!-- Lucky Grapes Cluster on Right -->
+          <path d="M158,28 Q168,16 178,21" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="148" cy="23" rx="10" ry="5" fill="#22C55E"/>
+          <circle cx="146" cy="40" r="9" fill="#A855F7" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="160" cy="40" r="9" fill="#9333EA" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="174" cy="40" r="9" fill="#A855F7" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="153" cy="54" r="9" fill="#9333EA" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="167" cy="54" r="9" fill="#A855F7" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="160" cy="68" r="9" fill="#7E22CE" stroke="#581C87" stroke-width="2"/>
+        </svg>`
+      },
+      wine: {
+        label: "🍷 Cheers to 2027!",
+        svg: `<svg viewBox="0 0 180 110" class="w-36 h-24 sm:w-44 sm:h-28 mx-auto animate-float">
+          <rect x="10" y="8" width="160" height="94" rx="20" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="3"/>
+          <!-- Left Ruby Wine Glass -->
+          <g transform="rotate(-12 68 55)">
+            <path d="M52,24 L84,24 L80,54 C79,63 72,67 68,67 C64,67 57,63 56,54 Z" fill="#FFE4E6" stroke="#9F1239" stroke-width="2.5"/>
+            <path d="M54,37 L82,37 L80,54 C79,62 72,66 68,66 C64,66 57,62 56,54 Z" fill="#BE123C"/>
+            <line x1="68" y1="67" x2="68" y2="88" stroke="#9F1239" stroke-width="3"/>
+            <line x1="56" y1="88" x2="80" y2="88" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Right Ruby Wine Glass -->
+          <g transform="rotate(12 112 55)">
+            <path d="M96,24 L128,24 L124,54 C123,63 116,67 112,67 C108,67 101,63 100,54 Z" fill="#FFE4E6" stroke="#9F1239" stroke-width="2.5"/>
+            <path d="M98,37 L126,37 L124,54 C123,62 116,66 112,66 C108,66 101,62 100,54 Z" fill="#E11D48"/>
+            <line x1="112" y1="67" x2="112" y2="88" stroke="#9F1239" stroke-width="3"/>
+            <line x1="100" y1="88" x2="124" y2="88" stroke="#9F1239" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- Golden Clink Sparkle -->
+          <polygon points="90,13 93,21 101,24 93,27 90,35 87,27 79,24 87,21" fill="#F59E0B"/>
+        </svg>`
+      },
+      grapes: {
+        label: "🍇 12 Lucky Grapes",
+        svg: `<svg viewBox="0 0 140 100" class="w-28 h-20 mx-auto">
+          <path d="M70,22 Q82,10 94,15" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="58" cy="17" rx="12" ry="6" fill="#22C55E"/>
+          <circle cx="54" cy="38" r="11" fill="#A855F7" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="70" cy="38" r="11" fill="#9333EA" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="86" cy="38" r="11" fill="#A855F7" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="62" cy="54" r="11" fill="#9333EA" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="78" cy="54" r="11" fill="#A855F7" stroke="#6B21A8" stroke-width="2"/>
+          <circle cx="70" cy="70" r="11" fill="#7E22CE" stroke="#581C87" stroke-width="2"/>
+          <circle cx="51" cy="35" r="2.5" fill="#F3E8FF"/>
+          <circle cx="67" cy="35" r="2.5" fill="#F3E8FF"/>
+          <circle cx="83" cy="35" r="2.5" fill="#F3E8FF"/>
+        </svg>`
+      },
+      steak: {
+        label: "🥩 New Year Steak",
+        svg: `<svg viewBox="0 0 140 100" class="w-28 h-20 mx-auto">
+          <ellipse cx="70" cy="58" rx="58" ry="25" fill="#FFF7ED" stroke="#CBD5E1" stroke-width="3"/>
+          <path d="M34,56 C32,40 54,36 78,40 C98,43 102,58 90,66 C76,74 38,72 34,56 Z" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+          <line x1="48" y1="43" x2="55" y2="62" stroke="#451A03" stroke-width="3" stroke-linecap="round"/>
+          <line x1="64" y1="42" x2="71" y2="63" stroke="#451A03" stroke-width="3" stroke-linecap="round"/>
+          <line x1="80" y1="44" x2="86" y2="62" stroke="#451A03" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="68" cy="52" r="4.5" fill="#FDE047"/>
+          <circle cx="102" cy="48" r="5.5" fill="#22C55E"/>
+          <circle cx="110" cy="56" r="4.5" fill="#EF4444"/>
+          <path d="M52,28 Q48,20 54,14" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M84,28 Q80,20 86,14" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      lights: {
+        label: "💡 Fairy Lights & 2027",
+        svg: `<svg viewBox="0 0 140 100" class="w-28 h-20 mx-auto">
+          <rect x="8" y="8" width="124" height="84" rx="18" fill="#1E1B4B" stroke="#93C5FD" stroke-width="3"/>
+          <path d="M16,32 Q70,56 124,32" fill="none" stroke="#CBD5E1" stroke-width="2.5"/>
+          <circle cx="38" cy="41" r="9" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="70" cy="47" r="10" fill="#FB7185" stroke="#E11D48" stroke-width="2"/>
+          <circle cx="102" cy="41" r="9" fill="#38BDF8" stroke="#0284C7" stroke-width="2"/>
+          <text x="70" y="78" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="16" fill="#FEF08A">2027 ✨</text>
+        </svg>`
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 3. ONLY THE 3 CORE TARGET SENTENCES TO MEMORIZE
+     * =========================================================================
+     */
+    const TARGET_SENTENCES = [
+      {
+        id: 1,
+        fullText: "Happy New Year!",
+        gapTemplate: "[Happy] New [Year]!",
+        wordChunks: ["Happy", "New", "Year!"],
+        question: "What do we say to everyone on New Year's Day?",
+        theme: "fireworks",
+        distractors: ["2027", "Cheers", "best"]
+      },
+      {
+        id: 2,
+        fullText: "It's 2027 now.",
+        gapTemplate: "It's [2027] [now].",
+        wordChunks: ["It's", "2027", "now."],
+        question: "What new year is it right now?",
+        theme: "feast",
+        distractors: ["Happy", "Cheers", "yet"]
+      },
+      {
+        id: 3,
+        fullText: "Cheers to 2027, may it be our best year yet!",
+        gapTemplate: "[Cheers] to 2027, may it be our [best] year [yet]!",
+        wordChunks: ["Cheers", "to 2027,", "may it be", "our best", "year yet!"],
+        question: "What is our big New Year wish for 2027?",
+        theme: "wine",
+        distractors: ["Happy", "now", "New"]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 4. GAME STATE
+     * =========================================================================
+     */
+    const state = {
+      mode: "gaps", // 'gaps' | 'spell' | 'speak'
+      sentenceIndex: 0, // 0, 1, or 2 (synced across modes so kids master each sentence!)
+      sfxEnabled: true,
+      voiceSpeed: "normal", // 'normal' | 'slow' | 'off'
+      selectedGrade: "1st Grade",
+      spinnerScope: "all", // 'all' (1st–6th) | 'grade' (selectedGrade only)
+      rosters: JSON.parse(JSON.stringify(DEFAULT_ROSTERS)),
+      pickedByGrade: {
+        "1st Grade": [],
+        "2nd Grade": [],
+        "3rd Grade": [],
+        "4th Grade": [],
+        "5th Grade": [],
+        "6th Grade": []
+      },
+      noRepeatMode: true,
+      alwaysShowGrade: false,
+      spotlightThree: [],
+      lastWinner: null,
+      isSpinning: false,
+      rosterModalGrade: "1st Grade",
+      // Mode 1: Fill in the Gaps
+      gapSlots: [],
+      gapChoices: [],
+      // Mode 2: Build / Unscramble the Sentence
+      buildSlots: [],
+      buildTiles: [],
+      // Mode 3: Speaking
+      isListening: false,
+      transcript: "",
+      itemSolved: false
+    };
+
+    /**
+     * =========================================================================
+     * 5. WEB AUDIO SOUND EFFECTS & SPEECH SYNTHESIS (TTS)
+     * =========================================================================
+     */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!state.sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === "pop") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === "tick") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(680, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + 0.04);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        } else if (type === "undo") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.1);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "gentle") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.linearRampToValueAtTime(230, now + 0.22);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "fanfare") {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (state.voiceSpeed === "off" || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = state.voiceSpeed === "slow" ? 0.68 : 0.9;
+        utterance.pitch = 1.08;
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      const btn = document.getElementById("btn-sfx-toggle");
+      btn.innerHTML = state.sfxEnabled ? `<span>🔊</span><span>SFX</span>` : `<span>🔇</span><span>Muted</span>`;
+      btn.classList.toggle("opacity-60", !state.sfxEnabled);
+      if (state.sfxEnabled) playSound("pop");
+    }
+
+    function cycleVoiceMode() {
+      const btn = document.getElementById("btn-tts-toggle");
+      if (state.voiceSpeed === "normal") {
+        state.voiceSpeed = "slow";
+        btn.innerHTML = `<span>🐢</span><span>Slow</span>`;
+        btn.classList.remove("opacity-60");
+        speakText("Slow voice!");
+      } else if (state.voiceSpeed === "slow") {
+        state.voiceSpeed = "off";
+        btn.innerHTML = `<span>🤐</span><span>Off</span>`;
+        btn.classList.add("opacity-60");
+      } else {
+        state.voiceSpeed = "normal";
+        btn.innerHTML = `<span>🗣️</span><span>Normal</span>`;
+        btn.classList.remove("opacity-60");
+        speakText("Normal voice!");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. NIGHT-SKY FIREWORKS & CELEBRATION CONFETTI CANVAS
+     * =========================================================================
+     */
+    const fxParticles = [];
+    let fxLoopRunning = false;
+
+    function spawnSkyFirework() {
+      const canvas = document.getElementById("fx-canvas");
+      if (!canvas) return;
+      const cx = canvas.width * (0.15 + Math.random() * 0.7);
+      const cy = canvas.height * (0.07 + Math.random() * 0.16);
+      const colors = ["#FDE047", "#FB7185", "#38BDF8", "#34D399", "#C084FC"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24;
+        const speed = 1.4 + Math.random() * 2.3;
+        fxParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 3 + Math.random() * 3,
+          color,
+          alpha: 1,
+          gravity: 0.04,
+          shape: "circle"
+        });
+      }
+      startFxLoop();
+    }
+
+    function launchCelebration() {
+      const canvas = document.getElementById("fx-canvas");
+      if (!canvas) return;
+      const colors = ["#FBBF24", "#FB7185", "#34D399", "#38BDF8", "#A78BFA"];
+      for (let b = 0; b < 3; b++) {
+        const cx = canvas.width * (0.22 + b * 0.28);
+        const cy = canvas.height * (0.22 + (b % 2) * 0.12);
+        for (let i = 0; i < 36; i++) {
+          const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.2;
+          const speed = 2.5 + Math.random() * 5.2;
+          fxParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            size: 5 + Math.random() * 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 1,
+            gravity: 0.12,
+            shape: i % 2 === 0 ? "circle" : "rect"
+          });
+        }
+      }
+      startFxLoop();
+    }
+
+    function startFxLoop() {
+      if (fxLoopRunning) return;
+      fxLoopRunning = true;
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= 0.015;
+          if (p.alpha <= 0) {
+            fxParticles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          if (p.shape === "circle") {
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(p.x, p.y, p.size * 1.4, p.size * 0.8);
+          }
+          ctx.restore();
+        }
+        if (fxParticles.length > 0) {
+          requestAnimationFrame(step);
+        } else {
+          fxLoopRunning = false;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function resizeFxCanvas() {
+      const canvas = document.getElementById("fx-canvas");
+      if (canvas) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. GRADE SELECTOR, DUPLICATE-AWARE LABELS & STUDENT RANDOMIZER
+     * =========================================================================
+     */
+    function getNameCountsAcrossGrades() {
+      const counts = {};
+      GRADE_KEYS.forEach((grade) => {
+        (state.rosters[grade] || []).forEach((name) => {
+          const key = name.trim().toLowerCase();
+          counts[key] = (counts[key] || 0) + 1;
+        });
+      });
+      return counts;
+    }
+
+    function formatStudentLabel(name, grade) {
+      const counts = getNameCountsAcrossGrades();
+      const isDuplicate = (counts[name.trim().toLowerCase()] || 0) > 1;
+      if (state.alwaysShowGrade || isDuplicate) {
+        return `${name} (${grade})`;
+      }
+      return name;
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getAllEntriesAcrossGrades() {
+      const entries = [];
+      GRADE_KEYS.forEach((grade) => {
+        (state.rosters[grade] || []).forEach((name, idx) => {
+          entries.push({ grade, name, id: `${grade}-${idx}-${name}` });
+        });
+      });
+      return entries;
+    }
+
+    function pickThreeFromAllGrades(showInModal = false) {
+      const allEntries = fisherYatesShuffle(getAllEntriesAcrossGrades());
+      const picked = allEntries.slice(0, 3);
+      state.spotlightThree = picked;
+      renderSpotlightThree();
+
+      if (showInModal) {
+        playSound("fanfare");
+        launchCelebration();
+        const box = document.getElementById("spinner-display-box");
+        const nameText = document.getElementById("spinner-name-text");
+        const subText = document.getElementById("spinner-sub-text");
+        const badge = document.getElementById("randomizer-header-badge");
+
+        badge.textContent = "🌟 3 Spotlight Students (1st–6th Grade)!";
+        badge.className = "inline-block bg-amber-100 text-amber-900 border-2 border-amber-400 font-display font-bold text-sm sm:text-base px-4 py-1 rounded-full";
+        box.classList.add("winner-glow");
+
+        const labels = picked.map((p) => formatStudentLabel(p.name, p.grade));
+        nameText.innerHTML = `
+          <div class="flex flex-col gap-1.5 text-xl sm:text-2xl text-amber-300">
+            ${labels.map((lbl, i) => `<div>${i + 1}. ⭐ ${escapeHtml(lbl)}</div>`).join("")}
+          </div>
+        `;
+        subText.textContent = "Randomly drawn from all grades (1st–6th) with duplicate-aware labels!";
+        speakText(`Spotlight students: ${labels.join(", ")}`);
+      }
+    }
+
+    function rerollSpotlightThree() {
+      playSound("pop");
+      pickThreeFromAllGrades(false);
+    }
+
+    function renderSpotlightThree() {
+      const container = document.getElementById("spotlight-three-container");
+      if (!container) return;
+      container.innerHTML = state.spotlightThree
+        .map((entry, idx) => {
+          const label = formatStudentLabel(entry.name, entry.grade);
+          return `
+            <span class="bg-amber-50 border-2 border-amber-300 text-midnight px-2.5 py-1 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center gap-1">
+              <span class="text-amber-600">#${idx + 1}</span>
+              <span>${escapeHtml(label)}</span>
+            </span>
+          `;
+        })
+        .join("");
+    }
+
+    function renderGradeBar() {
+      const pillsContainer = document.getElementById("grade-pills-container");
+      const allSelected = state.spinnerScope === "all";
+      const allPillHtml = `
+        <button onclick="selectAllGradesScope()"
+          class="px-3 py-1 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition-all ${
+            allSelected
+              ? "bg-amber-300 border-white text-midnight scale-105 shadow-sm"
+              : "bg-indigo-900/70 border-indigo-400/40 text-amber-100 hover:bg-indigo-800"
+          }">
+          1–6 All
+        </button>
+      `;
+
+      pillsContainer.innerHTML = allPillHtml + GRADE_KEYS.map((grade) => {
+        const isSelected = !allSelected && grade === state.selectedGrade;
+        const shortLabel = grade.replace(" Grade", "");
+        return `
+          <button onclick="selectGrade('${grade}')"
+            class="px-3 py-1 rounded-xl font-display font-bold text-xs sm:text-sm border-2 transition-all ${
+              isSelected
+                ? "bg-amber-300 border-white text-midnight scale-105 shadow-sm"
+                : "bg-indigo-900/70 border-indigo-400/40 text-amber-100 hover:bg-indigo-800"
+            }">
+            ${shortLabel}
+          </button>
+        `;
+      }).join("");
+
+      const fullEntries = state.spinnerScope === "all"
+        ? getAllEntriesAcrossGrades()
+        : (state.rosters[state.selectedGrade] || []).map((name) => ({ grade: state.selectedGrade, name }));
+      const availableEntries = getAvailableStudentEntries();
+      const scopeLabel = state.spinnerScope === "all" ? "1st–6th All" : state.selectedGrade;
+
+      const recentStars = (state.pickedByGrade[state.selectedGrade] || [])
+        .slice(-4)
+        .map((name) => {
+          const label = formatStudentLabel(name, state.selectedGrade);
+          return `<span class="bg-amber-300/20 border border-amber-300/60 text-amber-200 px-2 py-0.5 rounded-lg font-bold">⭐ ${escapeHtml(label)}</span>`;
+        })
+        .join("");
+
+      document.getElementById("roster-status-bar").innerHTML = `
+        <span class="bg-white/15 text-white font-display font-bold px-2.5 py-1 rounded-xl border border-white/20">
+          👥 ${scopeLabel}: ${availableEntries.length} / ${fullEntries.length} left
+        </span>
+        ${recentStars}
+      `;
+    }
+
+    function selectAllGradesScope() {
+      playSound("pop");
+      state.spinnerScope = "all";
+      state.lastWinner = null;
+      renderGradeBar();
+    }
+
+    function selectGrade(grade) {
+      playSound("pop");
+      state.spinnerScope = "grade";
+      state.selectedGrade = grade;
+      state.lastWinner = null;
+      renderGradeBar();
+    }
+
+    function getAvailableStudentsForGrade(grade) {
+      const fullRoster = state.rosters[grade] || [];
+      if (!state.noRepeatMode) return [...fullRoster];
+
+      const picked = state.pickedByGrade[grade] || [];
+      const pickedCounts = {};
+      picked.forEach((n) => (pickedCounts[n] = (pickedCounts[n] || 0) + 1));
+
+      const available = [];
+      fullRoster.forEach((student) => {
+        if (pickedCounts[student] > 0) {
+          pickedCounts[student]--;
+        } else {
+          available.push(student);
+        }
+      });
+      return available;
+    }
+
+    function getAvailableStudentEntries() {
+      const grades = state.spinnerScope === "all" ? GRADE_KEYS : [state.selectedGrade];
+      const entries = [];
+      grades.forEach((grade) => {
+        getAvailableStudentsForGrade(grade).forEach((name) => {
+          entries.push({ grade, name });
+        });
+      });
+      return entries;
+    }
+
+    function openRandomizerModal(fromCorrectAnswer = true) {
+      if (state.isSpinning) return;
+      if (fromCorrectAnswer) {
+        state.spinnerScope = "all";
+        renderGradeBar();
+      }
+      const modal = document.getElementById("randomizer-modal");
+      const badge = document.getElementById("randomizer-header-badge");
+      const gradeTitle = document.getElementById("randomizer-grade-title");
+      const nameText = document.getElementById("spinner-name-text");
+      const subText = document.getElementById("spinner-sub-text");
+      const box = document.getElementById("spinner-display-box");
+
+      box.classList.remove("winner-glow");
+      const scopeLabel = state.spinnerScope === "all" ? "1st–6th Grade (All Classes)" : state.selectedGrade;
+      gradeTitle.textContent = `🎓 ${scopeLabel} Student Randomizer`;
+      document.getElementById("checkbox-always-show-grade").checked = state.alwaysShowGrade;
+
+      if (fromCorrectAnswer) {
+        badge.textContent = "🎉 Great Job! Pick a Lucky Student (1–6)!";
+        badge.className = "inline-block bg-emerald-100 text-emerald-900 border-2 border-emerald-400 font-display font-bold text-sm sm:text-base px-4 py-1 rounded-full";
+      } else {
+        badge.textContent = "🎡 Classroom Name Randomizer";
+        badge.className = "inline-block bg-amber-100 text-amber-900 border-2 border-amber-400 font-display font-bold text-sm sm:text-base px-4 py-1 rounded-full";
+      }
+
+      const available = getAvailableStudentEntries();
+      nameText.textContent = available.length > 0 ? "🎲 Ready!" : "All Picked!";
+      subText.textContent =
+        available.length > 0
+          ? `${available.length} students ready across ${scopeLabel}`
+          : `Everyone had a turn! Tap Reset to spin again.`;
+
+      modal.classList.remove("hidden");
+
+      if (fromCorrectAnswer && available.length > 0) {
+        setTimeout(() => spinStudentWheel(), 280);
+      }
+    }
+
+    function closeRandomizerModal() {
+      if (state.isSpinning) return;
+      playSound("pop");
+      document.getElementById("randomizer-modal").classList.add("hidden");
+      renderGradeBar();
+      renderSpotlightThree();
+    }
+
+    function spinStudentWheel() {
+      if (state.isSpinning) return;
+
+      let pool = getAvailableStudentEntries();
+      if (pool.length === 0) {
+        const gradesToReset = state.spinnerScope === "all" ? GRADE_KEYS : [state.selectedGrade];
+        gradesToReset.forEach((g) => (state.pickedByGrade[g] = []));
+        pool = getAvailableStudentEntries();
+        renderGradeBar();
+      }
+      if (pool.length === 0) return;
+
+      state.isSpinning = true;
+      const spinBtn = document.getElementById("btn-spin-wheel");
+      const nameText = document.getElementById("spinner-name-text");
+      const subText = document.getElementById("spinner-sub-text");
+      const box = document.getElementById("spinner-display-box");
+
+      spinBtn.disabled = true;
+      box.classList.remove("winner-glow");
+      subText.textContent = "Spinning across 1st–6th Grade...";
+
+      const shuffledPool = fisherYatesShuffle(pool);
+      const totalSteps = 22;
+      let step = 0;
+
+      function tickSpin() {
+        const candidate = shuffledPool[Math.floor(Math.random() * shuffledPool.length)];
+        nameText.textContent = formatStudentLabel(candidate.name, candidate.grade);
+        playSound("tick");
+        step++;
+
+        if (step < totalSteps) {
+          const delay = 45 + Math.pow(step, 1.55) * 4;
+          setTimeout(tickSpin, delay);
+        } else {
+          const winnerEntry = shuffledPool[Math.floor(Math.random() * shuffledPool.length)];
+          const winnerLabel = formatStudentLabel(winnerEntry.name, winnerEntry.grade);
+          nameText.textContent = `⭐ ${winnerLabel} ⭐`;
+          subText.textContent = `🎊 ${winnerLabel} is our New Year 2027 Star!`;
+          box.classList.add("winner-glow");
+
+          if (state.noRepeatMode) {
+            state.pickedByGrade[winnerEntry.grade].push(winnerEntry.name);
+          }
+          state.selectedGrade = winnerEntry.grade;
+          state.lastWinner = winnerEntry.name;
+          state.isSpinning = false;
+          spinBtn.disabled = false;
+
+          playSound("fanfare");
+          launchCelebration();
+          renderGradeBar();
+          speakText(`${winnerLabel}! Great job!`);
+        }
+      }
+
+      tickSpin();
+    }
+
+    function toggleNoRepeat() {
+      state.noRepeatMode = document.getElementById("checkbox-no-repeat").checked;
+      renderGradeBar();
+    }
+
+    function toggleAlwaysShowGrade() {
+      state.alwaysShowGrade = document.getElementById("checkbox-always-show-grade").checked;
+      playSound("pop");
+      renderSpotlightThree();
+      renderGradeBar();
+    }
+
+    function resetCurrentGradePool() {
+      playSound("undo");
+      const gradesToReset = state.spinnerScope === "all" ? GRADE_KEYS : [state.selectedGrade];
+      gradesToReset.forEach((g) => (state.pickedByGrade[g] = []));
+      renderGradeBar();
+      renderSpotlightThree();
+      updateTabStyles();
+      initCurrentItem();
+    }
+
+    function jumpToSentence(idx) {
+      playSound("pop");
+      stopSpeechRecognition();
+      state.sentenceIndex = idx;
+      initCurrentItem();
+    }
+
+    function updateTabStyles() {
+      const modes = ["gaps", "spell", "speak"];
+      modes.forEach((m) => {
+        const btn = document.getElementById(`tab-${m}`);
+        if (m === state.mode) {
+          btn.className =
+            "btn-3d py-3 px-2 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 border-2 bg-amber-300 border-amber-500 text-midnight scale-[1.02]";
+        } else {
+          btn.className =
+            "btn-3d py-3 px-2 sm:px-4 rounded-2xl font-display font-bold text-sm sm:text-lg flex items-center justify-center gap-1.5 border-2 bg-white/95 border-amber-200 text-slate-600 hover:bg-amber-50";
+        }
+      });
+    }
+
+    function renderSentenceJumpPills() {
+      const container = document.getElementById("sentence-jump-pills");
+      container.innerHTML = TARGET_SENTENCES.map((s, idx) => {
+        const active = idx === state.sentenceIndex;
+        return `
+          <button onclick="jumpToSentence(${idx})"
+            class="w-8 h-8 rounded-full font-display font-bold text-sm border-2 transition-all ${
+              active
+                ? "bg-indigo-600 border-indigo-700 text-white scale-110"
+                : "bg-white border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+            }"
+            title="Practice Sentence ${idx + 1}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function initCurrentItem() {
+      state.itemSolved = false;
+      state.transcript = "";
+      setFeedback("", "neutral");
+
+      document.getElementById("stage-progress-pill").textContent =
+        `Sentence ${state.sentenceIndex + 1} / ${TARGET_SENTENCES.length}`;
+      renderSentenceJumpPills();
+
+      if (state.mode === "gaps") {
+        setupGapItem();
+      } else if (state.mode === "spell") {
+        setupBuildItem();
+      } else if (state.mode === "speak") {
+        setupSpeakItem();
+      }
+    }
+
+    function nextItem() {
+      playSound("pop");
+      stopSpeechRecognition();
+      state.sentenceIndex = (state.sentenceIndex + 1) % TARGET_SENTENCES.length;
+      initCurrentItem();
+    }
+
+    function resetCurrentItem() {
+      playSound("undo");
+      stopSpeechRecognition();
+      initCurrentItem();
+    }
+
+    function setFeedback(html, tone = "neutral") {
+      const banner = document.getElementById("feedback-banner");
+      if (!html) {
+        banner.innerHTML = "";
+        return;
+      }
+      const styles = {
+        success: "bg-emerald-100 text-emerald-900 border-emerald-400",
+        warn: "bg-amber-100 text-amber-900 border-amber-400",
+        info: "bg-sky-100 text-sky-900 border-sky-300",
+        neutral: "bg-amber-100 text-amber-900 border-amber-300"
+      };
+      banner.innerHTML = `
+        <div class="animate-pop px-5 py-2.5 rounded-2xl border-2 font-display font-bold text-base sm:text-xl flex items-center gap-2 ${styles[tone] || styles.neutral}">
+          ${html}
+        </div>
+      `;
+    }
+
+    function triggerSoftShake() {
+      const card = document.getElementById("game-card");
+      card.classList.remove("animate-shake");
+      void card.offsetWidth;
+      card.classList.add("animate-shake");
+    }
+
+    function speakCurrentPrompt() {
+      playSound("pop");
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      speakText(item.fullText);
+    }
+
+    function handleCorrectAnswer() {
+      if (state.itemSolved) return;
+      state.itemSolved = true;
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      setFeedback(`<span>🎉 Awesome! "${escapeHtml(item.fullText)}"</span>`, "success");
+      playSound("fanfare");
+      launchCelebration();
+      speakText(item.fullText);
+
+      // Pop up the Student Name Randomizer Spinner after a brief celebratory beat!
+      setTimeout(() => {
+        openRandomizerModal(true);
+      }, 650);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * =========================================================================
+     * 9. ROUND 1: FILL IN THE GAPS (3 CORE SENTENCES)
+     * =========================================================================
+     */
+    function parseSentenceTemplate(template) {
+      const regex = /\[([^\]]+)\]/g;
+      const parts = [];
+      const targets = [];
+      let lastIndex = 0;
+      let match;
+
+      while ((match = regex.exec(template)) !== null) {
+        if (match.index > lastIndex) {
+          parts.push({ type: "text", value: template.slice(lastIndex, match.index) });
+        }
+        parts.push({ type: "blank", slotIndex: targets.length, target: match[1] });
+        targets.push(match[1]);
+        lastIndex = regex.lastIndex;
+      }
+      if (lastIndex < template.length) {
+        parts.push({ type: "text", value: template.slice(lastIndex) });
+      }
+      return { parts, targets };
+    }
+
+    function setupGapItem() {
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      const { targets } = parseSentenceTemplate(item.gapTemplate);
+
+      state.gapSlots = targets.map((word) => ({ target: word, filled: null, choiceId: null }));
+      const allChoices = shuffleArray([...targets, ...item.distractors]);
+      state.gapChoices = allChoices.map((word, id) => ({ id, word, used: false }));
+
+      renderGapStage();
+    }
+
+    function renderGapStage() {
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      const scene = SCENE_ILLUSTRATIONS[item.theme] || SCENE_ILLUSTRATIONS.fireworks;
+      const { parts } = parseSentenceTemplate(item.gapTemplate);
+      const container = document.getElementById("stage-content");
+
+      const sentenceHtml = parts
+        .map((part) => {
+          if (part.type === "text") {
+            return `<span class="text-midnight">${escapeHtml(part.value)}</span>`;
+          } else {
+            const slot = state.gapSlots[part.slotIndex];
+            if (slot.filled) {
+              const isCorrect = slot.filled.toLowerCase() === slot.target.toLowerCase();
+              const slotStyle = state.itemSolved
+                ? "bg-emerald-200 border-emerald-500 text-emerald-950"
+                : isCorrect
+                ? "bg-amber-200 border-amber-500 text-midnight"
+                : "bg-rose-100 border-rose-400 text-rose-900";
+              return `
+                <button onclick="clearGapSlot(${part.slotIndex})"
+                  class="inline-flex items-center justify-center min-w-[115px] px-4 py-1.5 mx-1 my-1 rounded-2xl border-b-4 font-display font-bold text-2xl sm:text-4xl transition-transform hover:scale-105 ${slotStyle}"
+                  title="Tap to remove word">
+                  ${escapeHtml(slot.filled)}
+                </button>
+              `;
+            } else {
+              return `
+                <span class="inline-flex items-center justify-center min-w-[115px] h-[48px] sm:h-[58px] px-4 mx-1 my-1 rounded-2xl bg-white border-2 border-dashed border-indigo-400 text-indigo-300 font-display text-xl sm:text-2xl align-middle">
+                  ?
+                </span>
+              `;
+            }
+          }
+        })
+        .join("");
+
+      const choicesHtml = state.gapChoices
+        .map((choice) => {
+          return `
+            <button onclick="selectGapChoice(${choice.id})" ${choice.used || state.itemSolved ? "disabled" : ""}
+              class="btn-3d bg-white hover:bg-amber-50 text-midnight border-2 border-amber-400 px-6 py-3.5 rounded-2xl font-display font-bold text-xl sm:text-2xl min-w-[120px]">
+              ${escapeHtml(choice.word)}
+            </button>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <div class="w-full space-y-5">
+          ${scene.svg}
+
+          <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">
+            Tap the missing words to complete Sentence #${item.id}!
+          </p>
+
+          <div class="bg-white/95 rounded-3xl px-4 py-6 sm:px-8 sm:py-8 border-2 border-amber-200 shadow-inner font-display font-bold text-2xl sm:text-4xl leading-relaxed">
+            ${sentenceHtml}
+          </div>
+
+          <div class="pt-1">
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              ${choicesHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectGapChoice(choiceId) {
+      if (state.itemSolved) return;
+      const choice = state.gapChoices.find((c) => c.id === choiceId);
+      if (!choice || choice.used) return;
+
+      const emptyIdx = state.gapSlots.findIndex((s) => s.filled === null);
+      if (emptyIdx === -1) return;
+
+      playSound("pop");
+      choice.used = true;
+      state.gapSlots[emptyIdx].filled = choice.word;
+      state.gapSlots[emptyIdx].choiceId = choice.id;
+
+      renderGapStage();
+      checkGapCompletion();
+    }
+
+    function clearGapSlot(slotIndex) {
+      if (state.itemSolved) return;
+      const slot = state.gapSlots[slotIndex];
+      if (!slot || slot.filled === null) return;
+
+      playSound("undo");
+      const choice = state.gapChoices.find((c) => c.id === slot.choiceId);
+      if (choice) choice.used = false;
+      slot.filled = null;
+      slot.choiceId = null;
+
+      setFeedback("", "neutral");
+      renderGapStage();
+    }
+
+    function checkGapCompletion() {
+      const allFilled = state.gapSlots.every((s) => s.filled !== null);
+      if (!allFilled) return;
+
+      const allCorrect = state.gapSlots.every(
+        (s) => s.filled.trim().toLowerCase() === s.target.trim().toLowerCase()
+      );
+
+      if (allCorrect) {
+        renderGapStage();
+        handleCorrectAnswer();
+      } else {
+        playSound("gentle");
+        triggerSoftShake();
+        setFeedback("<span>💡 Almost! Tap a word box above to swap it!</span>", "warn");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. ROUND 2: BUILD & UNSCRAMBLE THE 3 SENTENCES
+     * =========================================================================
+     */
+    function setupBuildItem() {
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      state.buildSlots = item.wordChunks.map((chunk) => ({
+        target: chunk,
+        filled: null,
+        tileId: null
+      }));
+
+      let scrambled = shuffleArray(item.wordChunks);
+      // Ensure chunks aren't already in exact order
+      if (scrambled.join(" ") === item.wordChunks.join(" ") && scrambled.length > 1) {
+        scrambled = [...scrambled.slice(1), scrambled[0]];
+      }
+
+      state.buildTiles = scrambled.map((chunk, id) => ({
+        id,
+        text: chunk,
+        used: false
+      }));
+
+      renderBuildStage();
+    }
+
+    function renderBuildStage() {
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      const scene = SCENE_ILLUSTRATIONS[item.theme] || SCENE_ILLUSTRATIONS.fireworks;
+      const container = document.getElementById("stage-content");
+
+      const slotsHtml = state.buildSlots
+        .map((slot, sIdx) => {
+          if (slot.filled) {
+            const boxStyle = state.itemSolved
+              ? "bg-emerald-200 border-emerald-500 text-emerald-950"
+              : "bg-amber-200 border-amber-500 text-midnight";
+            return `
+              <button onclick="clearBuildSlot(${sIdx})"
+                class="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl border-b-4 font-display font-bold text-xl sm:text-3xl transition-transform hover:scale-105 ${boxStyle}"
+                title="Tap to remove phrase">
+                ${escapeHtml(slot.filled)}
+              </button>
+            `;
+          }
+          return `
+            <div class="min-w-[100px] sm:min-w-[125px] h-[52px] sm:h-[62px] px-4 rounded-2xl bg-white border-2 border-dashed border-indigo-400 flex items-center justify-center text-indigo-300 font-display text-xl">
+              ${sIdx + 1}
+            </div>
+          `;
+        })
+        .join("");
+
+      const tilesHtml = state.buildTiles
+        .map((tile) => {
+          return `
+            <button onclick="selectBuildTile(${tile.id})" ${tile.used || state.itemSolved ? "disabled" : ""}
+              class="btn-3d bg-white hover:bg-sky-50 text-midnight border-2 border-sky-400 px-5 py-3.5 rounded-2xl font-display font-bold text-xl sm:text-2xl">
+              ${escapeHtml(tile.text)}
+            </button>
+          `;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <div class="w-full space-y-5">
+          ${scene.svg}
+
+          <p class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-indigo-600">
+            Put the words in order to build Sentence #${item.id}!
+          </p>
+
+          <div class="bg-white/90 rounded-3xl p-4 sm:p-6 border-2 border-amber-200 shadow-inner flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 min-h-[96px]">
+            ${slotsHtml}
+          </div>
+
+          <div class="pt-1">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${tilesHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectBuildTile(tileId) {
+      if (state.itemSolved) return;
+      const tile = state.buildTiles.find((t) => t.id === tileId);
+      if (!tile || tile.used) return;
+
+      const emptyIdx = state.buildSlots.findIndex((s) => s.filled === null);
+      if (emptyIdx === -1) return;
+
+      playSound("pop");
+      tile.used = true;
+      state.buildSlots[emptyIdx].filled = tile.text;
+      state.buildSlots[emptyIdx].tileId = tile.id;
+
+      renderBuildStage();
+      checkBuildCompletion();
+    }
+
+    function clearBuildSlot(slotIndex) {
+      if (state.itemSolved) return;
+      const slot = state.buildSlots[slotIndex];
+      if (!slot || slot.filled === null) return;
+
+      playSound("undo");
+      const tile = state.buildTiles.find((t) => t.id === slot.tileId);
+      if (tile) tile.used = false;
+      slot.filled = null;
+      slot.tileId = null;
+
+      setFeedback("", "neutral");
+      renderBuildStage();
+    }
+
+    function checkBuildCompletion() {
+      const allFilled = state.buildSlots.every((s) => s.filled !== null);
+      if (!allFilled) return;
+
+      const builtSentence = state.buildSlots.map((s) => s.filled).join(" ");
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+
+      if (builtSentence === item.fullText) {
+        renderBuildStage();
+        handleCorrectAnswer();
+      } else {
+        playSound("gentle");
+        triggerSoftShake();
+        setFeedback("<span>💡 Not quite in order yet! Tap a box above to rearrange!</span>", "warn");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 11. ROUND 3: SPEAK & MEMORIZE CHALLENGE
+     * =========================================================================
+     */
+    let recognition = null;
+
+    function setupSpeakItem() {
+      renderSpeakStage();
+    }
+
+    function renderSpeakStage() {
+      const item = TARGET_SENTENCES[state.sentenceIndex];
+      const scene = SCENE_ILLUSTRATIONS[item.theme] || SCENE_ILLUSTRATIONS.fireworks;
+      const container = document.getElementById("stage-content");
+
+      const speechSupported = "SpeechRecognition" in window || "webkitSpeechRecognition" in window;
+
+      container.innerHTML = `
+        <div class="w-full space-y-4">
+          ${scene.svg}
+
+          <!-- Teacher Question Prompt -->
+          <div class="bg-indigo-900 text-white rounded-2xl px-4 py-3 max-w-2xl mx-auto shadow-md border-2 border-indigo-400">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">❓ Teacher Question:</div>
+            <div class="font-display font-bold text-lg sm:text-2xl mt-0.5">${escapeHtml(item.question)}</div>
+          </div>
+
+          <!-- Target Sentence Card -->
+          <div class="bg-gradient-to-br from-amber-50 via-white to-sky-50 rounded-3xl px-5 py-6 sm:px-8 border-2 border-amber-300 shadow-inner max-w-3xl mx-auto">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">💬 Say Sentence #${item.id} Together:</div>
+            <p class="font-display font-bold text-2xl sm:text-4xl text-midnight leading-snug">
+              "${escapeHtml(item.fullText)}"
+            </p>
+          </div>
+
+          <!-- Live Transcript Bubble -->
+          <div class="min-h-[34px] flex items-center justify-center">
+            ${
+              state.transcript
+                ? `<span class="bg-white border-2 border-indigo-200 text-indigo-900 font-bold px-4 py-1.5 rounded-full text-sm sm:text-base">
+                     🗣️ Heard: "${escapeHtml(state.transcript)}"
+                   </span>`
+                : `<span class="text-xs sm:text-sm font-bold text-slate-400">
+                     ${speechSupported ? "Tap Speak Out Loud or Nailed It! to spin a lucky student name!" : "Tap Listen, practice saying it together, then tap Nailed It!"}
+                   </span>`
+            }
+          </div>
+
+          <!-- Kid-Friendly Speaking & Teacher Action Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            ${
+              speechSupported
+                ? `<button onclick="toggleSpeechRecognition()" ${state.itemSolved ? "disabled" : ""}
+                     class="btn-3d ${
+                       state.isListening
+                         ? "bg-rose-500 text-white border-rose-300 mic-listening"
+                         : "bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-300"
+                     } px-6 py-4 rounded-3xl font-display font-bold text-lg sm:text-xl flex items-center gap-2">
+                     <span class="text-2xl">${state.isListening ? "⏹️" : "🎤"}</span>
+                     <span>${state.isListening ? "Listening..." : "Speak Out Loud!"}</span>
+                   </button>`
+                : ""
+            }
+
+            <button onclick="teacherPassSpeaking()" ${state.itemSolved ? "disabled" : ""}
+              class="btn-3d bg-goldPastel hover:bg-amber-300 text-midnight border-2 border-amber-400 px-6 py-4 rounded-3xl font-display font-bold text-lg sm:text-xl flex items-center gap-2">
+              <span class="text-2xl">⭐</span>
+              <span>Nailed It! (Spin Name)</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSpeechRecognition() {
+      if (state.isListening) {
+        stopSpeechRecognition();
+        renderSpeakStage();
+        return;
+      }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return;
+
+      playSound("pop");
+      try {
+        recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 3;
+
+        state.isListening = true;
+        state.transcript = "";
+        setFeedback("<span>👂 Listening... Say it loud and proud!</span>", "info");
+        renderSpeakStage();
+
+        recognition.onresult = (event) => {
+          const targetSentence = TARGET_SENTENCES[state.sentenceIndex].fullText;
+          const spokenText = event.results[0][0].transcript;
+          state.transcript = spokenText;
+          state.isListening = false;
+
+          if (isKidSpeechMatch(spokenText, targetSentence)) {
+            renderSpeakStage();
+            handleCorrectAnswer();
+          } else {
+            playSound("gentle");
+            setFeedback("<span>🌟 Good try! Listen once more and try again!</span>", "warn");
+            renderSpeakStage();
+          }
+        };
+
+        recognition.onerror = () => {
+          state.isListening = false;
+          setFeedback("<span>🎤 Mic couldn't hear clearly — tap 'Nailed It!' if they said it!</span>", "info");
+          renderSpeakStage();
+        };
+
+        recognition.onend = () => {
+          if (state.isListening) {
+            state.isListening = false;
+            renderSpeakStage();
+          }
+        };
+
+        recognition.start();
+      } catch (e) {
+        state.isListening = false;
+        renderSpeakStage();
+      }
+    }
+
+    function stopSpeechRecognition() {
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {}
+        recognition = null;
+      }
+      state.isListening = false;
+    }
+
+    function isKidSpeechMatch(spoken, target) {
+      const normalize = (str) =>
+        str
+          .toLowerCase()
+          .replace(/2027/g, "twenty twenty seven")
+          .replace(/[^a-z0-9\s]/g, "")
+          .trim();
+
+      const sNorm = normalize(spoken);
+      const tNorm = normalize(target);
+      if (!sNorm) return false;
+      if (sNorm.includes(tNorm) || tNorm.includes(sNorm)) return true;
+
+      const tWords = tNorm.split(/\s+/).filter(Boolean);
+      const sWords = sNorm.split(/\s+/).filter(Boolean);
+      let hits = 0;
+      tWords.forEach((w) => {
+        if (sWords.includes(w)) hits++;
+      });
+      return hits / Math.max(tWords.length, 1) >= 0.45;
+    }
+
+    function teacherPassSpeaking() {
+      stopSpeechRecognition();
+      renderSpeakStage();
+      handleCorrectAnswer();
+    }
+
+    /**
+     * =========================================================================
+     * 12. TEACHER ROSTER EDITOR MODAL
+     * =========================================================================
+     */
+    function openRosterModal() {
+      playSound("pop");
+      state.rosterModalGrade = state.selectedGrade;
+      renderRosterModal();
+      document.getElementById("roster-modal").classList.remove("hidden");
+    }
+
+    function closeRosterModal() {
+      playSound("pop");
+      document.getElementById("roster-modal").classList.add("hidden");
+      renderGradeBar();
+    }
+
+    function selectRosterModalGrade(grade) {
+      playSound("pop");
+      state.rosterModalGrade = grade;
+      renderRosterModal();
+    }
+
+    function renderRosterModal() {
+      const tabsEl = document.getElementById("roster-modal-grade-tabs");
+      tabsEl.innerHTML = GRADE_KEYS.map((g) => {
+        const active = g === state.rosterModalGrade;
+        return `
+          <button onclick="selectRosterModalGrade('${g}')"
+            class="px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm border-2 ${
+              active
+                ? "bg-amber-300 border-amber-500 text-midnight"
+                : "bg-white border-slate-200 text-slate-600 hover:bg-amber-50"
+            }">
+            ${g}
+          </button>
+        `;
+      }).join("");
+
+      const students = state.rosters[state.rosterModalGrade] || [];
+      document.getElementById("roster-modal-grade-heading").textContent =
+        `${state.rosterModalGrade} (${students.length} Students)`;
+
+      document.getElementById("roster-chips-list").innerHTML = students
+        .map(
+          (name, idx) => `
+          <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border border-amber-300 font-display font-bold text-sm text-midnight">
+            <span>${escapeHtml(name)}</span>
+            <button onclick="removeStudentFromRoster(${idx})" class="text-rose-500 hover:text-rose-700 ml-1" title="Remove">✖</button>
+          </span>
+        `
+        )
+        .join("");
+    }
+
+    function addStudentToRoster() {
+      const input = document.getElementById("new-student-name-input");
+      const name = input.value.trim();
+      if (!name) return;
+      playSound("pop");
+      state.rosters[state.rosterModalGrade].push(name);
+      input.value = "";
+      renderRosterModal();
+      renderGradeBar();
+    }
+
+    function removeStudentFromRoster(idx) {
+      playSound("undo");
+      state.rosters[state.rosterModalGrade].splice(idx, 1);
+      renderRosterModal();
+      renderGradeBar();
+    }
+
+    function resetAllRostersToDefault() {
+      playSound("undo");
+      state.rosters = JSON.parse(JSON.stringify(DEFAULT_ROSTERS));
+      GRADE_KEYS.forEach((g) => (state.pickedByGrade[g] = []));
+      renderRosterModal();
+      renderGradeBar();
+    }
+
+    /**
+     * =========================================================================
+     * 13. INITIALIZATION
+     * =========================================================================
+     */
+    window.addEventListener("resize", resizeFxCanvas);
+
+    window.onload = function () {
+      resizeFxCanvas();
+
+      // Inject side feast illustrations on desktop/Smartboard
+      document.getElementById("side-wine-svg").innerHTML = SCENE_ILLUSTRATIONS.wine.svg;
+      document.getElementById("side-grapes-svg").innerHTML = SCENE_ILLUSTRATIONS.grapes.svg;
+      document.getElementById("side-steak-svg").innerHTML = SCENE_ILLUSTRATIONS.steak.svg;
+      document.getElementById("side-lights-svg").innerHTML = SCENE_ILLUSTRATIONS.lights.svg;
+
+      renderGradeBar();
+      pickThreeFromAllGrades(false);
+      updateTabStyles();
+      initCurrentItem();
+
+      // Gentle ambient fireworks in the night sky
+      setTimeout(spawnSkyFirework, 600);
+      setInterval(spawnSkyFirework, 4500);
+    };
+  </script>
+</body>
+</html>
